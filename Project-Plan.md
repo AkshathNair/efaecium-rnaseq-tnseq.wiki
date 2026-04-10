@@ -40,10 +40,6 @@ Understanding which genes the bacterium turns on or off when it faces serum and 
 - We lack a complete understanding of what makes *E. faecium* survive in the human bloodstream  
 - Identifying serum-specific essential genes can help design new therapies  
 
-### Hypothesis
-
-We hypothesize that genes involved in nucleotide biosynthesis and metabolic adaptation are both upregulated and essential for survival of *E. faecium* in human serum, highlighting their role in bloodstream infection.
-
 ### Approach
 
 This project uses two complementary genomics approaches (Zhang et al., 2017):
@@ -153,7 +149,6 @@ Files needed:
 
 ## 5. Tools and Software
 
-## 5. Tools and Software
 
 This project uses a combination of established bioinformatics tools to process, analyze, and interpret RNA-seq and Tn-seq data. Each tool is selected based on its suitability for bacterial genome analysis and compatibility with the UPPMAX computing environment.
 
@@ -302,10 +297,8 @@ efaecium_project/
 
 Large files are NOT stored in the home directory. Instead:
 
-/proj/uppmax2026-1-61/nobackup/work/efaecium_project/
-
 ```
-
+/proj/uppmax2026-1-61/nobackup/work/efaecium_project/
 │
 ├── raw_fastq/          # FASTQ files (very large)
 ├── trimmed_fastq/      # trimmed reads
@@ -329,7 +322,11 @@ Large files are NOT stored in the home directory. Instead:
 ---
 ### Use of Symbolic Links
 
-To avoid duplication and save space, symbolic links are used
+To avoid duplication and save space, symbolic links will be used:
+
+```bash
+ln -s /proj/uppmax2026-1-61/nobackup/work/efaecium_project/raw_fastq data/raw
+```
 
 ---
 
