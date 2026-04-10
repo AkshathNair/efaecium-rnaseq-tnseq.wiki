@@ -60,13 +60,15 @@ This would indicate their critical role in bloodstream infection and potential a
 ## Project Workflow
 
 ### RNA-seq Pipeline
+<img width="800" height="2000" alt="Formal RNA-seq Workflow in Vector Style" src="https://github.com/user-attachments/assets/ba15b46b-4cd3-42a9-8336-fe91e56b97f2" />
 
-::contentReference[oaicite:0]{index=0}
+
 
 
 ### Tn-seq Pipeline
 
-::contentReference[oaicite:1]{index=1}
+<img width="800" height="2000" alt="Formal RNA-seq Workflow in Vector Style (1)" src="https://github.com/user-attachments/assets/2634f05a-6f27-4cc3-b3ee-bc530422c4ae" />
+
 
 
 ---
