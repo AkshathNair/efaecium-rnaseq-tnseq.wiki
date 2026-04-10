@@ -298,93 +298,173 @@ efaecium_project/
     └── ...
 ```
 
+### UPPMAX Storage Strategy
+
+Large files are NOT stored in the home directory. Instead:
+
+/proj/uppmax2026-1-61/nobackup/work/efaecium_project/
+
+```
+
+│
+├── raw_fastq/          # FASTQ files (very large)
+├── trimmed_fastq/      # trimmed reads
+├── bam_files/          # alignment files (largest)
+└── intermediate/       # temporary files
+```
+
+---
+### File Size Classification
+
+| File Type | Size | Storage Location |
+|----------|------|----------------|
+| FASTQ (.fastq.gz) | 1–5 GB per file | UPPMAX project |
+| BAM files | 1–10 GB per sample | UPPMAX project |
+| Trimmed FASTQ | ~50–80% of raw | UPPMAX project |
+| Count matrix | KB–MB | GitHub |
+| CSV results | KB–MB | GitHub |
+| Plots (PDF) | KB–MB | GitHub |
+| Scripts (.sh/.R) | KB | GitHub |
+
+---
+### Use of Symbolic Links
+
+To avoid duplication and save space, symbolic links are used
 
 ---
 
 
 ## 7. Timeline 
 
-This project is structured over approximately six weeks, following a logical progression from data preprocessing to biological interpretation. The timeline also accounts for computational bottlenecks and iterative validation steps.
+This project is structured over approximately six weeks, following a logical progression from data preprocessing to biological interpretation. All analyses are performed on UPPMAX under course constraints.
+
+**! UPPMAX Constraints:**
+- Maximum **2 CPU cores per job**
+- Home storage limit: **32 GB**
+- Large files stored in project directory (/proj/.../nobackup/work/)
+- Jobs must specify time; exceeding time will terminate the job
+
+---
 
 ### Week 1: Project Setup and Data Exploration
-- Download RNA-seq and Tn-seq datasets from SRA
-- Obtain reference genome and annotation files
-- Organize folder structure and metadata
-- Perform initial quality control using FastQC and MultiQC
+- Download RNA-seq and Tn-seq datasets
+- Organize directory and metadata
+- Perform FastQC and MultiQC
 
-**Goal:** Ensure all data is correctly structured and of sufficient quality  
-**Checkpoint:** QC report generated for all samples  
+**Compute usage:**
+- Cores: 1–2  
+- Time: ~10–20 min per sample  
+
+**Goal:** Ensure data quality and organization  
+**Checkpoint:** QC reports generated  
 
 ---
 
 ### Week 2: Read Preprocessing and Indexing
 - Trim reads using Trimmomatic
-- Perform post-trimming QC
-- Build HISAT2 and Bowtie2 genome indices
+- Post-trim QC
+- Build genome indices
 
-**Goal:** Prepare high-quality reads for alignment  
-**Potential bottleneck:** Trimming large datasets may take significant time  
+**Compute usage:**
+- Cores: 2 (max allowed)  
+- Time: ~30–60 min per sample  
+- Index building: ~30–60 min (one-time)  
+
+**Goal:** Prepare clean reads  
+**Bottleneck:** Trimming multiple samples sequentially  
 
 ---
 
 ### Week 3: Alignment and Quantification
-- Align RNA-seq reads using HISAT2
-- Align Tn-seq reads using Bowtie2
-- Process BAM files using SAMtools
-- Generate gene count matrix using featureCounts
+- RNA-seq alignment (HISAT2)
+- Tn-seq alignment (Bowtie2)
+- SAMtools processing
+- featureCounts
 
-**Goal:** Obtain reliable mapped reads and count data  
-**Checkpoint:** Alignment rate >80% for RNA-seq  
+**Compute usage:**
+- Cores: 2  
+- HISAT2: ~2–4 hours per sample  
+- Bowtie2: ~1–2 hours per sample  
+- SAMtools: ~15–30 min per sample  
+- featureCounts: ~20–40 min total  
+
+**Goal:** Generate mapped reads and count matrix  
+**Checkpoint:** Alignment rate >80%  
 
 ---
 
 ### Week 4: Differential Expression Analysis
-- Perform DESeq2 analysis
-- Generate PCA plots, heatmaps, and volcano plots
-- Identify significantly differentially expressed genes
+- DESeq2 analysis
+- PCA, heatmaps, volcano plots
 
-**Goal:** Identify transcriptional changes between serum and media  
+**Compute usage:**
+- Cores: 1–2  
+- Time: ~10–30 min  
+
+**Goal:** Identify DEGs  
 
 ---
 
 ### Week 5: Tn-seq Essentiality Analysis
-- Identify transposon insertion sites
-- Determine conditionally essential genes in serum
-- Compare insertion patterns between conditions
+- Identify insertion sites
+- Determine essential genes
 
-**Goal:** Identify genes required for survival in serum  
+**Compute usage:**
+- Cores: 1–2  
+- Time: ~30–60 min  
+
+**Goal:** Identify serum-essential genes  
 
 ---
 
 ### Week 6: Advanced Analysis and Interpretation
-- Perform functional enrichment (GO/KEGG)
-- Conduct RNA-seq and Tn-seq overlap analysis
-- Investigate key pathways (e.g., purine metabolism)
-- Perform network analysis
+- GO/KEGG enrichment
+- RNA-seq + Tn-seq overlap
+- Network analysis
 
-**Goal:** Derive biological insights and identify key virulence factors  
+**Compute usage:**
+- Cores: 1–2  
+- Time: ~10–40 min  
+
+**Goal:** Biological interpretation  
 
 ---
 
 ### Final Phase: Documentation and Presentation
-- Organize results and figures
-- Update GitHub repository and wiki
-- Prepare presentation and interpretation of results
+- Update GitHub wiki
+- Prepare presentation
+
+**Compute usage:** Minimal  
 
 ---
 
-### Summary of Workflow Strategy
+### Estimated Resource Usage
 
-The project follows a stepwise approach:
+| Resource | Estimate |
+|--------|--------|
+| Max cores used | 2 (UPPMAX limit) |
+| Total compute time | ~50–100 hours (sequential runs) |
+| Storage required | ~20–40 GB |
 
-1. Data quality control  
+---
+
+### Key Bottlenecks
+- RNA-seq alignment (longest step)
+- Sequential processing due to 2-core limit
+- Storage management (FASTQ + BAM files)
+
+---
+
+### Workflow Strategy
+
+1. Quality control  
 2. Preprocessing  
 3. Alignment  
 4. Quantification  
 5. Statistical analysis  
 6. Biological interpretation  
 
-Each step is validated before proceeding to the next to ensure accuracy and reproducibility.
+Each step is validated before proceeding to ensure accuracy and efficient HPC usage.
 
 ---
 
