@@ -15,7 +15,7 @@
 6. [Folder Structure](#6-folder-structure)
 7. [Timeline](#7-timeline)
 8. [Checkpoints](#8-checkpoints)
-9. [Advanced Analyses (Grade 5)](#9-advanced-analyses-grade-5)
+9. [Advanced Analyses ](#9-advanced-analyses)
 10. [Expected Results and Biological Interpretation](#10-expected-results-and-biological-interpretation)
 11. [Reproducibility and GitHub Strategy](#11-reproducibility-and-github-strategy)
 12. [Limitations](#12-limitations)
@@ -56,7 +56,7 @@ Together, these approaches create a powerful picture: RNA-seq shows what changes
 
 ### 2a. Mandatory Objectives (Basic Analysis)
 
-These form the core of the project and must be completed for a passing grade:
+These form the core of the project:
 
 - Perform quality control on all raw reads (RNA-seq and Tn-seq) using FastQC and MultiQC
 - Trim adapter sequences and low-quality bases using Trimmomatic
@@ -67,7 +67,7 @@ These form the core of the project and must be completed for a passing grade:
 - Determine genes essential for growth in serum vs. rich media from Tn-seq data
 - Produce summary tables and at least basic volcano/MA plots
 
-### 2b. Advanced Objectives (Grade 5 Target)
+### 2b. Advanced Objectives
 
 These go beyond the basic pipeline and demonstrate deeper biological understanding:
 
@@ -507,9 +507,9 @@ After each major step, verify the output before moving on. Mistakes caught early
 
 ---
 
-## 9. Advanced Analyses (Grade 5)
+## 9. Advanced Analyses 
 
-These analyses go beyond the basic pipeline and are what distinguish a top-grade project. Instead of only generating results, these steps focus on interpreting the biological meaning of the data and identifying key mechanisms that allow *E. faecium* to survive in human serum.
+These analyses go beyond the basic pipeline. Instead of only generating results, these steps focus on interpreting the biological meaning of the data and identifying key mechanisms that allow *E. faecium* to survive in human serum.
 
 ---
 
@@ -602,7 +602,7 @@ Together, these analyses provide multiple layers of insight:
 - Pathway focus → Which mechanisms drive survival  
 - Network analysis → How genes work together  
 
-These steps ensure that the project goes beyond basic data processing and demonstrates deeper biological interpretation, which is required for achieving a top grade.
+These steps ensure that the project goes beyond basic data processing and demonstrates deeper biological interpretation.
 
 ---
 
