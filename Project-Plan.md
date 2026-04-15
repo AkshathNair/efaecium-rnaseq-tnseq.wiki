@@ -64,6 +64,8 @@ The following analyses are **required** to pass the course (grade 3) and must be
 **Genome Assembly and Annotation**
 - *De novo* genome assembly using PacBio long reads (Flye or Canu)
 - Assembly evaluation (QUAST, MUMmerplot)
+- QUAST → assembly quality
+- MUMmer → synteny/comparison
 - Structural and functional annotation (Prokka, eggNOG-mapper)
 - Synteny comparison with a closely related genome (MUMmerplot / ACT)
 
@@ -98,6 +100,22 @@ These analyses go beyond the basic pipeline and require completion of all mandat
 It is hypothesised that:
 - Genes involved in nutrient acquisition (particularly iron acquisition and purine biosynthesis) will be upregulated in serum, as serum limits these resources
 - These same genes will also be conditionally essential in serum, making them strong candidates for virulence determinants and drug targets
+
+---
+
+### Summary of Mandatory Workflow
+
+| Step | Input | Tool | Output | Time |
+|------|------|------|--------|------|
+| Genome Assembly | PacBio FASTQ | Flye | Assembly FASTA | 2–3 h |
+| Assembly Evaluation | FASTA | QUAST, MUMmer | Stats, plots | <30 min |
+| Annotation | FASTA | Prokka | GFF, FAA | <5 min |
+| Synteny | FASTA + reference | MUMmer | Dot plot | <10 min |
+| QC | RNA FASTQ | FastQC, MultiQC | Reports | 10–20 min/sample |
+| Trimming | FASTQ | Trimmomatic | Trimmed FASTQ | ~50 min/sample |
+| Alignment | FASTQ + genome | BWA | BAM | ~30 min/sample |
+| Counting | BAM + GFF | featureCounts | Count matrix | ~30 min |
+| DE Analysis | Counts | DESeq2 | DEG table | ~20 min |
 
 ---
 
@@ -156,6 +174,8 @@ For synteny comparison, the well-annotated *E. faecium* Aus0004 genome (GenBank:
 ---
 
 ## 4. Pipeline Overview
+
+**The project follows a hierarchical workflow where genome assembly and annotation are performed first to generate a reference genome, which is then used for RNA-seq analysis, followed by optional Tn-seq analysis.**
 
 ### 4.1 Full Analysis Workflow (Mandatory + Extra)
 
