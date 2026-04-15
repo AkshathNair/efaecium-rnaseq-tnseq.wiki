@@ -42,7 +42,7 @@ Understanding which genes the bacterium turns on or off when it faces serum and 
 
 ### Approach
 
-This project uses two complementary genomics approaches (Zhang et al., 2017):
+This project primarily focuses on RNA-seq analysis (mandatory), with Tn-seq as an optional extension (Zhang et al., 2017):
 
 - **RNA-seq** - measures which genes are actively transcribed (expressed) in serum vs. rich media. This tells us what the bacterium "chooses" to do differently in each environment.  
 
@@ -60,7 +60,7 @@ These form the core of the project:
 
 - Perform quality control on all raw reads (RNA-seq and Tn-seq) using FastQC and MultiQC
 - Trim adapter sequences and low-quality bases using Trimmomatic
-- Align RNA-seq reads to the *E. faecium* reference genome using HISAT2
+- Align RNA-seq reads to the *E. faecium* reference genome using BWA-MEM
 - Count reads per gene using featureCounts
 - Identify differentially expressed genes (DEGs) between serum and rich media using DESeq2
 - Align Tn-seq reads using Bowtie2 and identify transposon insertion sites
@@ -86,6 +86,92 @@ This project aims to answer the following biological questions:
 - Do differentially expressed genes overlap with conditionally essential genes?
 - Which biological pathways are critical for adaptation to serum?
 
+## 2d. Detailed Analysis Plan (Mandatory Analyses)
+
+This section describes each mandatory analysis step including input data, tools used, expected output, and computational requirements.
+
+---
+
+### Step 1: Quality Control
+
+- **Input:** Raw FASTQ files (RNA-seq)
+- **Tool:** FastQC, MultiQC
+- **Output:** HTML QC reports
+- **Purpose:** Assess read quality, GC content, adapter contamination
+- **Compute:** 1–2 cores, ~10–20 min/sample
+
+---
+
+### Step 2: Read Trimming
+
+- **Input:** Raw FASTQ files
+- **Tool:** Trimmomatic
+- **Output:** Trimmed FASTQ files
+- **Purpose:** Remove adapters and low-quality bases
+- **Compute:** 2 cores, ~30–60 min/sample
+
+---
+
+### Step 3: Genome Indexing
+
+- **Input:** Reference genome (FASTA)
+- **Tool:** BWA
+- **Output:** Indexed genome files
+- **Purpose:** Prepare genome for alignment
+- **Compute:** 1–2 cores, ~10–20 min
+
+---
+
+### Step 4: RNA-seq Alignment
+
+- **Input:** Trimmed FASTQ + indexed genome
+- **Tool:** BWA-MEM
+- **Output:** SAM/BAM files
+- **Purpose:** Map reads to reference genome
+- **Compute:** 2 cores, ~2–4 hours/sample
+
+---
+
+### Step 5: BAM Processing
+
+- **Input:** SAM files
+- **Tool:** SAMtools
+- **Output:** Sorted and indexed BAM files
+- **Purpose:** Prepare alignments for counting
+- **Compute:** 1–2 cores, ~15–30 min/sample
+
+---
+
+### Step 6: Read Counting
+
+- **Input:** BAM files + GFF annotation
+- **Tool:** featureCounts
+- **Output:** Gene count matrix
+- **Purpose:** Quantify reads per gene
+- **Compute:** 1–2 cores, ~20–40 min
+
+---
+
+### Step 7: Differential Expression Analysis
+
+- **Input:** Count matrix
+- **Tool:** DESeq2 (R)
+- **Output:** DEG table (log2FC, p-adjusted)
+- **Purpose:** Identify genes differentially expressed in serum vs media
+- **Compute:** 1 core, ~10–30 min
+
+---
+
+### Step 8: Visualization
+
+- **Input:** DESeq2 results
+- **Tool:** ggplot2 / pheatmap
+- **Output:** PCA plot, volcano plot, heatmap
+- **Purpose:** Visual interpretation of results
+- **Compute:** minimal
+
+---
+
 ### Hypothesis
 
 It is hypothesized that:
@@ -110,7 +196,7 @@ It is hypothesized that:
 
 ---
 
-### 3.2 Tn-seq Data
+### 3.2 Tn-seq Data (Optional / Advanced)
 
 | Feature | Details |
 |---|---|
@@ -121,6 +207,8 @@ It is hypothesized that:
 | Expected output | List of genes where insertions are depleted in serum (= essential in serum) |
 
 **What Tn-seq tells us:** Genes where insertions disappear under selection in serum are genes the bacterium cannot survive without in that condition. These are condition-specific essential genes (van Opijnen and Camilli, 2013).
+
+**This analysis will only be performed after completing all mandatory RNA-seq analyses.**
 
 ---
 
@@ -162,7 +250,7 @@ This project uses a combination of established bioinformatics tools to process, 
 
 ### Alignment
 
-- **HISAT2** is used for RNA-seq alignment, providing fast and memory-efficient mapping of sequencing reads to the reference genome (Kim et al., 2019).
+- **BWA-MEM** is used for RNA-seq alignment, providing fast and memory-efficient mapping of sequencing reads to the reference genome.
 
 - **Bowtie2** is used for Tn-seq data because it efficiently aligns short reads and does not require splice-aware alignment.
 
@@ -202,7 +290,7 @@ module load bioinfo-tools
 module load FastQC/0.11.9
 module load MultiQC/1.12
 module load trimmomatic/0.39
-module load HISAT2/2.2.1
+module load BWA/2.2.1
 module load bowtie2/2.4.2
 module load samtools/1.14
 module load subread/2.0.3   # featureCounts is part of Subread
@@ -244,7 +332,7 @@ efaecium_project/
 │   └── reference/
 │       ├── Efaecium_Aus0004.fa
 │       ├── Efaecium_Aus0004.gff
-│       └── hisat2_index/
+│       └── BWA-MEM_index/
 │
 ├── results/
 │   ├── qc/
@@ -289,7 +377,7 @@ efaecium_project/
 │
 └── logs/
     ├── trim_log_serum_rep1.txt
-    ├── hisat2_log_serum_rep1.txt
+    ├── BWA-MEM_log_serum_rep1.txt
     └── ...
 ```
 
@@ -373,14 +461,14 @@ This project is structured over approximately six weeks, following a logical pro
 ---
 
 ### Week 3: Alignment and Quantification
-- RNA-seq alignment (HISAT2)
+- RNA-seq alignment (BWA-MEM)
 - Tn-seq alignment (Bowtie2)
 - SAMtools processing
 - featureCounts
 
 **Compute usage:**
 - Cores: 2  
-- HISAT2: ~2–4 hours per sample  
+- BWA-MEM: ~2–4 hours per sample  
 - Bowtie2: ~1–2 hours per sample  
 - SAMtools: ~15–30 min per sample  
 - featureCounts: ~20–40 min total  
@@ -482,10 +570,10 @@ After each major step, verify the output before moving on. Mistakes caught early
 - >80% of reads survive trimming (check Trimmomatic log files)
 - Per-base quality is improved, especially at 3' end
 
-### After Alignment (HISAT2 / Bowtie2)
+### After Alignment (BWA-MEM / Bowtie2)
 - RNA-seq: Expect **>85% overall alignment rate** for a bacterial genome
 - Tn-seq: Often 70–90% depending on how well transposon sequence was trimmed
-- Check with: `cat logs/*_hisat2.log`
+- Check with: `cat logs/*_BWA-MEM.log`
 - Check BAM size (non-zero) and index file exists: `ls -lh results/alignment/rnaseq/`
 - **Red flag:** <50% alignment rate → check if you're using the right reference
 
@@ -518,6 +606,8 @@ These analyses go beyond the basic pipeline. Instead of only generating results,
 In this analysis, I will take the list of significantly differentially expressed genes (DEGs) and determine which biological processes and pathways are overrepresented.
 
 The goal is to move from a simple list of genes to a higher-level understanding of what cellular functions are changing in serum conditions.
+
+GO annotations will be generated using eggNOG-mapper prior to enrichment analysis.
 
 Specifically, I will:
 - Separate genes that are upregulated in serum
@@ -673,7 +763,7 @@ Your `README.md` should include:
 
 ## Requirements
 - UPPMAX account with access to Rackham
-- Modules: FastQC, Trimmomatic, HISAT2, Bowtie2, SAMtools, Subread
+- Modules: FastQC, Trimmomatic, BWA-MEM, Bowtie2, SAMtools, Subread
 - R 4.1+ with DESeq2, clusterProfiler, ggplot2, pheatmap
 
 ## How to Run
@@ -708,7 +798,7 @@ git push origin main
 - Add comments to every script explaining what each section does
 - Keep a `NOTES.md` or lab notebook file with observations (e.g., "serum_rep2 had low alignment, possible degradation")
 - Use `set -e` at the top of bash scripts to make them stop on errors rather than silently continuing
-- Record software versions: `hisat2 --version >> logs/software_versions.txt`
+- Record software versions: `BWA-MEM --version >> logs/software_versions.txt`
 
 ---
 ## 12. Limitations
