@@ -175,8 +175,21 @@ This section describes each mandatory analysis step including input data, tools 
 It is hypothesized that:
 - Genes involved in nutrient acquisition (e.g., iron and purine metabolism) will be upregulated in serum
 - These same genes will also be essential for survival, indicating their role in virulence
+
 ---
 
+| Step | Input | Tool | Output | Estimated Time |
+|------|------|------|--------|----------------|
+| QC | FASTQ | FastQC, MultiQC | HTML reports | 10–20 min/sample |
+| Trimming | FASTQ | Trimmomatic | Trimmed FASTQ | 30–60 min/sample |
+| Indexing | Genome FASTA | BWA | Index files | 10–20 min |
+| Alignment | FASTQ + genome | BWA-MEM | BAM files | 2–4 h/sample |
+| Processing | BAM | SAMtools | Sorted BAM | 15–30 min |
+| Counting | BAM + GFF | featureCounts | Count matrix | 20–40 min |
+| DE Analysis | Counts | DESeq2 | DEG table | 10–30 min |
+| Visualization | DEG results | ggplot2 | Plots | minimal |
+
+---
 ## 3. Data Description
 
 ### 3.1 RNA-seq Data
@@ -224,12 +237,17 @@ Files needed:
 
 ### 4.1 RNA-seq Pipeline
 
-<img width="400" height="800" alt="Formal RNA-seq Workflow in Vector Style" src="https://github.com/user-attachments/assets/c0f0cd37-1415-42a6-8694-031714e6bbde" />
+<img width="300" height="1500" alt="RNA_SEQ" src="https://github.com/user-attachments/assets/f92c61df-9cbe-4ecd-a83e-bf89b28f9576" />
 
+**The RNA-seq workflow represents the mandatory analyses required for the project, including quality control, read processing, alignment, quantification, and differential expression analysis.**
+
+---
 
 ### 4.2 Tn-seq Pipeline
 
-<img width="400" height="800" alt="Formal RNA-seq Workflow in Vector Style (1)" src="https://github.com/user-attachments/assets/c092eb4c-2844-4f6c-bcbe-36894fe33319" />
+<img width="300" height="1500" alt="Blank diagram (1)" src="https://github.com/user-attachments/assets/cdefd699-bad9-4738-b068-8c665cdf3f74" />
+
+**The Tn-seq workflow represents an optional advanced analysis and will only be performed after completing all mandatory RNA-seq steps.**
 
 ---
 
