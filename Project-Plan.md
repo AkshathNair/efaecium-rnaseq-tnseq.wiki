@@ -56,16 +56,14 @@ Together, these approaches create a powerful picture: RNA-seq shows what changes
 
 ### 2a. Mandatory Objectives (Basic Analysis)
 
-These form the core of the project:
+- Perform quality control on RNA-seq reads
+- Trim adapter sequences
+- Align RNA-seq reads using BWA-MEM
+- Count reads per gene
+- Perform differential expression analysis (DESeq2)
+- Generate summary plots (PCA, volcano, heatmap)
 
-- Perform quality control on all raw reads (RNA-seq and Tn-seq) using FastQC and MultiQC
-- Trim adapter sequences and low-quality bases using Trimmomatic
-- Align RNA-seq reads to the *E. faecium* reference genome using BWA-MEM
-- Count reads per gene using featureCounts
-- Identify differentially expressed genes (DEGs) between serum and rich media using DESeq2
-- Align Tn-seq reads using Bowtie2 and identify transposon insertion sites
-- Determine genes essential for growth in serum vs. rich media from Tn-seq data
-- Produce summary tables and at least basic volcano/MA plots
+**These steps constitute the mandatory analyses**
 
 ### 2b. Advanced Objectives
 
@@ -290,7 +288,7 @@ module load bioinfo-tools
 module load FastQC/0.11.9
 module load MultiQC/1.12
 module load trimmomatic/0.39
-module load BWA/2.2.1
+module load bwa
 module load bowtie2/2.4.2
 module load samtools/1.14
 module load subread/2.0.3   # featureCounts is part of Subread
