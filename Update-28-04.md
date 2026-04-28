@@ -22,11 +22,11 @@ and can we identify potential drug targets?
 - Tn-seq single-end reads — BHI, Serum, Heat-inactivated Serum conditions
 
 ## Analysis Steps
-1. [Genome Assembly](Genome-Assembly) — Flye ✅
-2. [Assembly Evaluation](Assembly-Evaluation) — QUAST ✅
-3. [Genome Annotation](Genome-Annotation) — Prokka ✅
-4. Synteny Comparison — MUMmer ⏳
-5. RNA-seq QC and Trimming — FastQC, Trimmomatic ⏳
-6. RNA-seq Alignment — BWA ⏳
-7. Read Counting — HTSeq ⏳
-8. Differential Expression — DESeq2 ⏳
+1. [Genome Assembly](Genome-Assembly) — Flye (done)
+2. [Assembly Evaluation](Assembly-Evaluation) — QUAST (done)
+3. [Genome Annotation](Genome-Annotation) — Prokka (done)
+4. Synteny Comparison — MUMmer (pending)
+5. RNA-seq QC and Trimming — FastQC, Trimmomatic (pending)
+6. RNA-seq Alignment — BWA (pending)
+7. Read Counting — HTSeq (pending)
+8. Differential Expression — DESeq2 (pending)
