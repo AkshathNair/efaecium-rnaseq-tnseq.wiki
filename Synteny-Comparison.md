@@ -31,6 +31,10 @@ mummerplot --fat --layout --filter -R Aus0004.fna -Q assembly.fasta \
 ## Results
 Dot plot generated: Efaecium_E745_vs_Aus0004.png
 
+
+<img width="800" height="800" alt="synteny_plot" src="https://github.com/user-attachments/assets/4a26682b-6203-45f0-a558-3a00bdc85db6" />
+
+
 ## Dot Plot Interpretation
 - Large diagonal purple lines — large collinear regions between E745 
   and Aus0004, confirming assembly correctness and close relationship
