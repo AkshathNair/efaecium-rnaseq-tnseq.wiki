@@ -37,7 +37,7 @@ drug targets.
 | [Genome Annotation](Genome-Annotation) | Prokka v1.14.5 | ✅ Complete |
 | [Synteny Comparison](Synteny-Comparison) | MUMmer v4.0.1 | ✅ Complete |
 | [RNA-seq Quality Control](RNA-seq-Quality-Control) | FastQC v0.12.1 | ✅ Complete |
-| [RNA-seq Alignment](RNA-seq-Alignment) | BWA v0.7.19 | ⏳ Running (job 5304807) |
+| [RNA-seq Alignment](RNA-seq-Alignment) | BWA v0.7.19 | ✅ Complete |
 | Read Counting | HTSeq v2.1.2 | ⏳ Pending alignment |
 | Differential Expression | DESeq2 | ⏳ Upcoming |
 
@@ -72,6 +72,11 @@ drug targets.
 - Large collinear regions confirm assembly correctness
 - Genomic inversions detected — expected between clinical strains
 - Strain-specific regions identified
+
+### RNA-seq Alignment
+- All 6 samples achieved >98% mapping rate
+- Properly paired reads >96% across all samples
+- Full details: [[RNA-seq-Alignment]]
 
 ## References
 Zhang et al. (2017) BMC Genomics 18:893
