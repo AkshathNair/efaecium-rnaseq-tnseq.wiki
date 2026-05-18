@@ -45,7 +45,7 @@ drug targets.
 
 | Step | Tool | Status |
 |---|---|---|
-| [Functional Annotation] (Functional Annotation — eggNOG:) | eggNOG-mapper v2.1.13 | ✅ Complete |
+| https://github.com/AkshathNair/efaecium-rnaseq-tnseq/wiki/Functional-Annotation-%E2%80%90-eggNOG#functional-annotation--eggnog-mapper| eggNOG-mapper v2.1.13 | ✅ Complete |
 | Tn-seq Essentiality Analysis | BWA + R scripts | ⏳ Upcoming |
 | GO/KEGG Enrichment | clusterProfiler | ⏳ Upcoming |
 | RNA-seq + Tn-seq Overlap | R | ⏳ Upcoming |
