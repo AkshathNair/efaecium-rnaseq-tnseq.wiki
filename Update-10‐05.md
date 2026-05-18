@@ -36,7 +36,7 @@ drug targets.
 |---|---|---|
 | [[Genome Assembly]] | Flye v2.9.6 | ✅ Complete |
 | [[Assembly Evaluation]] | QUAST v5.3.0 | ✅ Complete |
-| [[Genome-Annotation]] | Prokka v1.14.5 | ✅ Complete |
+| [[Genome Annotation]] | Prokka v1.14.5 | ✅ Complete |
 | [[Synteny-Comparison]] | MUMmer v4.0.1 | ✅ Complete |
 | [[RNA-seq-Quality-Control]] | FastQC v0.12.1 | ✅ Complete |
 | [[RNA-seq-Alignment]] | BWA v0.7.19 | ✅ Complete |
