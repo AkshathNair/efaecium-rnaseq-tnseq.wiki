@@ -34,7 +34,7 @@ drug targets.
 
 | Step | Tool | Status |
 |---|---|---|
-| [[Genome-Assembly]] | Flye v2.9.6 | ✅ Complete |
+| [[Genome Assembly]] | Flye v2.9.6 | ✅ Complete |
 | [[Assembly-Evaluation]] | QUAST v5.3.0 | ✅ Complete |
 | [[Genome-Annotation]] | Prokka v1.14.5 | ✅ Complete |
 | [[Synteny-Comparison]] | MUMmer v4.0.1 | ✅ Complete |
