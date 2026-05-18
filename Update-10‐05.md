@@ -45,7 +45,7 @@ drug targets.
 
 | Step | Tool | Status |
 |---|---|---|
-| [Functional Annotation — eggNOG:] (Functional Annotation — eggNOG:) | eggNOG-mapper v2.1.13 | ✅ Complete |
+| [Functional Annotation] (Functional Annotation — eggNOG:) | eggNOG-mapper v2.1.13 | ✅ Complete |
 | Tn-seq Essentiality Analysis | BWA + R scripts | ⏳ Upcoming |
 | GO/KEGG Enrichment | clusterProfiler | ⏳ Upcoming |
 | RNA-seq + Tn-seq Overlap | R | ⏳ Upcoming |
