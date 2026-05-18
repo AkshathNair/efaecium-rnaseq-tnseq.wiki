@@ -99,7 +99,7 @@ high-quality RNA-seq data.
 ---
 
 ## Next Step
-→ [[Differential-Expression]] with DESeq2
+→ [[Differential Expression Analysis]] with DESeq2
 
 ## References
 Zhang et al. (2017) BMC Genomics 18:893  
