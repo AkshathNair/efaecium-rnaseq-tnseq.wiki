@@ -28,27 +28,31 @@ drug targets.
   3 replicates serum
 - Tn-seq single-end reads — BHI, Serum, Heat-inactivated Serum conditions
 
+---
+
 ## Analysis Steps — Mandatory
 
 | Step | Tool | Status |
 |---|---|---|
-| [Genome Assembly](Genome-Assembly) | Flye v2.9.6 | ✅ Complete |
-| [Assembly Evaluation](Assembly-Evaluation) | QUAST v5.3.0 | ✅ Complete |
-| [Genome Annotation](Genome-Annotation) | Prokka v1.14.5 | ✅ Complete |
-| [Synteny Comparison](Synteny-Comparison) | MUMmer v4.0.1 | ✅ Complete |
-| [RNA-seq Quality Control](RNA-seq-Quality-Control) | FastQC v0.12.1 | ✅ Complete |
-| [RNA-seq Alignment](RNA-seq-Alignment) | BWA v0.7.19 | ✅ Complete |
-| Read Counting | HTSeq v2.1.2 | ⏳ Pending alignment |
-| Differential Expression | DESeq2 | ⏳ Upcoming |
+| [[Genome-Assembly]] | Flye v2.9.6 | ✅ Complete |
+| [[Assembly-Evaluation]] | QUAST v5.3.0 | ✅ Complete |
+| [[Genome-Annotation]] | Prokka v1.14.5 | ✅ Complete |
+| [[Synteny-Comparison]] | MUMmer v4.0.1 | ✅ Complete |
+| [[RNA-seq-Quality-Control]] | FastQC v0.12.1 | ✅ Complete |
+| [[RNA-seq-Alignment]] | BWA v0.7.19 | ✅ Complete |
+| [[Read-Counting]] | HTSeq v2.1.2 | ✅ Complete |
+| [[Differential-Expression]] | DESeq2 | ✅ Complete |
 
 ## Extra Analyses — For Grade 5
 
 | Step | Tool | Status |
 |---|---|---|
-| https://github.com/AkshathNair/efaecium-rnaseq-tnseq/wiki/Functional-Annotation-%E2%80%90-eggNOG#functional-annotation--eggnog-mapper| eggNOG-mapper v2.1.13 | ✅ Complete |
-| Tn-seq Essentiality Analysis | BWA + R scripts | ⏳ Upcoming |
-| GO/KEGG Enrichment | clusterProfiler | ⏳ Upcoming |
-| RNA-seq + Tn-seq Overlap | R | ⏳ Upcoming |
+| [[Functional-Annotation]] | eggNOG-mapper v2.1.13 | ✅ Complete |
+| [[Tn-seq-Essentiality-Analysis]] | BWA + R scripts | ⏳ Upcoming |
+| [[GO-KEGG-Enrichment]] | clusterProfiler | ⏳ Upcoming |
+| [[RNA-seq-Tn-seq-Overlap]] | R | ⏳ Upcoming |
+
+---
 
 ## Key Results So Far
 
@@ -57,7 +61,7 @@ drug targets.
 - 11 contigs, N50 = 1,362,975 bp, mean coverage 140x
 - GC content: 37.82% — confirms correct organism
 
-### Annotation
+### Genome Annotation
 - 3,034 CDS predicted
 - purR duplicated — supports purine biosynthesis hypothesis
 - Multiple IS transposases — typical hospital-adapted VRE
@@ -73,10 +77,41 @@ drug targets.
 - Genomic inversions detected — expected between clinical strains
 - Strain-specific regions identified
 
+### RNA-seq Quality Control
+- All 24 samples (12 raw + 12 trimmed) passed quality thresholds
+- Mean Phred scores consistently >30 across all samples
+- GC content 40–45%, consistent with E. faecium
+- Trimming successfully removed adapter contamination
+
 ### RNA-seq Alignment
 - All 6 samples achieved >98% mapping rate
 - Properly paired reads >96% across all samples
 - Full details: [[RNA-seq-Alignment]]
+
+### Read Counting (HTSeq)
+- 2,890/3,034 annotated CDS detected (95.2% genome coverage)
+- Consistent read counts across all replicates
+- Higher intergenic transcription in serum — possible sRNA activity
+- Full details: [[Read-Counting]]
+
+### Differential Expression (DESeq2)
+- 1,222 significant DEGs (padj < 0.05, |log2FC| > 1)
+- 1,187 upregulated in serum, 1,167 downregulated
+- **Entire pur operon massively upregulated (log2FC 8–9)**
+- Iron acquisition genes upregulated (yfiY, sbnD_2)
+- Sugar/lipid metabolism downregulated in serum
+- Full details: [[Differential-Expression]]
+
+---
+
+## Hypothesis Assessment
+✅ **Supported** — The entire de novo purine biosynthesis operon (purC–purN) 
+is the most strongly upregulated gene cluster in serum (270–670 fold increase), 
+confirming that purine acquisition is a key fitness determinant for 
+E. faecium in human blood. Iron acquisition genes (yfiY, sbnD_2) are also 
+upregulated, further supporting the hypothesis.
+
+---
 
 ## References
 Zhang et al. (2017) BMC Genomics 18:893
