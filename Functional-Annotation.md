@@ -1,4 +1,4 @@
-# Functional Annotation — eggNOG-mapper
+# Functional Annotation - eggNOG-mapper
 
 ## Tool
 eggNOG-mapper v2.1.13
