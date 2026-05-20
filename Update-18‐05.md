@@ -102,6 +102,47 @@ drug targets.
 - Sugar/lipid metabolism downregulated in serum
 - Full details: [[Differential-Expression]]
 
+
+### GO/KEGG Enrichment Analysis
+
+Functional enrichment analysis provides system-level interpretation of the RNA-seq results.
+
+Key observations:
+
+#### Upregulated in Serum
+- Purine biosynthesis and nucleotide metabolism (GO terms)  
+- ABC transporters and transport systems (KEGG)  
+- Increased metabolic flexibility  
+
+#### Downregulated in Serum
+- Translation and ribosomal activity  
+- Macromolecule biosynthesis  
+- Fatty acid metabolism  
+
+#### Biological Interpretation
+
+These results indicate a clear physiological shift:
+
+- Reduced growth and protein synthesis  
+- Increased nutrient scavenging  
+- Activation of biosynthetic pathways for survival  
+
+Full details: [[GO-KEGG-Enrichment]]
+
+---
+
+## Integrated Interpretation
+
+The combined analyses reveal a consistent adaptation strategy:
+
+| Response | Evidence | Biological Meaning |
+|---|---|---|
+| Increased purine biosynthesis | DESeq2 + GO/KEGG | Serum is purine-limited |
+| Increased transport systems | KEGG enrichment | Nutrient scavenging |
+| Increased metabolic adaptation | KEGG pathways | Environmental flexibility |
+| Decreased translation | GO + KEGG | Reduced growth rate |
+| Decreased lipid synthesis | KEGG | Reduced cell division |
+
 ---
 
 ## Hypothesis Assessment
