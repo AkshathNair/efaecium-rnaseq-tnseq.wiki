@@ -127,7 +127,7 @@ These results indicate a clear physiological shift:
 - Increased nutrient scavenging  
 - Activation of biosynthetic pathways for survival  
 
-Full details: [[GO-KEGG-Enrichment]]
+Full details: [[GO‐KEGG‐Enrichment (Extra Analysis)]]
 
 ---
 
