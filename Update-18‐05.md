@@ -49,7 +49,7 @@ drug targets.
 |---|---|---|
 | [[Functional-Annotation]] | eggNOG-mapper v2.1.13 | ✅ Complete |
 | [[Tn-seq-Essentiality-Analysis]] | BWA + R scripts | ⏳ Upcoming |
-| [[(Extra Analysis)]] | clusterProfiler | ⏳ Upcoming |
+| [[GO‐KEGG‐Enrichment (Extra Analysis)]] | clusterProfiler | ⏳ Upcoming |
 | [[RNA-seq-Tn-seq-Overlap]] | R | ⏳ Upcoming |
 
 ---
