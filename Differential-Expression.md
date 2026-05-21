@@ -181,7 +181,7 @@ determinant for E. faecium survival in human blood**.
 ---
 
 ## Next Step
-→ [[GO-KEGG-Enrichment]] with clusterProfiler  
+→ [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
 → [[Tn-seq-Essentiality-Analysis]]
 
 ## References
