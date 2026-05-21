@@ -180,9 +180,9 @@ determinant for E. faecium survival in human blood**.
 
 ---
 
-## Next Step
+## Extra Analysis Steps
 → [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
 → [[Tn-seq-Essentiality-Analysis]]
-
+→ [[GO‐KEGG‐Enrichment (Extra Analysis)]]
 ## References
 Zhang et al. (2017) BMC Genomics 18:893
