@@ -122,5 +122,13 @@ for E. faecium in human serum using similar Tn-seq approaches.
 
 ---
 
+## Extra Analysis Steps
+
+- [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
+- [[Tn-seq-Essentiality-Analysis]]
+- [[RNA-seq-Tn-seq-Overlap]]
+
+---
+
 ## References
 Zhang et al. (2017) BMC Genomics 18:893
