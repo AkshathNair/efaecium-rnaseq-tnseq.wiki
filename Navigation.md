@@ -29,3 +29,4 @@ from assembly and RNA-seq processing to functional and essentiality analyses.
 - [[Grade-4-Questions]]
 - [[Grade-5-Questions]]
 - [[Literature-Support]]
+- [[Discussion]]
