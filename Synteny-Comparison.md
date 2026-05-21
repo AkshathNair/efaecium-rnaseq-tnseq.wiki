@@ -49,3 +49,6 @@ Dot plot generated: Efaecium_E745_vs_Aus0004.png
 E745 and Aus0004 share a conserved core genome confirming our assembly 
 is correct. The observed rearrangements reflect the genomic plasticity 
 typical of hospital-adapted VRE strains.
+
+## Next Step
+→ [[RNA-seq-Quality-Control]] with HTSeq v2.1.2 using Prokka GFF annotation
