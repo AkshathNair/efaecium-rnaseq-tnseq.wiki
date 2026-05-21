@@ -21,6 +21,10 @@ from assembly and RNA-seq processing to functional and essentiality analyses.
 - [[Tn-seq-Essentiality-Analysis]]
 - [[RNA-seq-Tn-seq-Overlap]]
 
+## Scientific Evidence
+
+- [[Literature-Support]]
+
 ## Project Plan
 
 - [[Project PLan]]
