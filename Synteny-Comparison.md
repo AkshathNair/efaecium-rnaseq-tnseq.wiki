@@ -51,4 +51,4 @@ is correct. The observed rearrangements reflect the genomic plasticity
 typical of hospital-adapted VRE strains.
 
 ## Next Step
-→ [[RNA-seq-Quality-Control]] with HTSeq v2.1.2 using Prokka GFF annotation
+→ [[RNA-seq-Quality-Control]] with FastQC v0.12.1 using raw paired-end RNA-seq samples and trimmed paired-end RNA-seq samples.
