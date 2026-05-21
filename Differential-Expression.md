@@ -166,6 +166,10 @@ This metabolic switch is consistent with Zhang et al. (2017) and strongly
 supports the hypothesis that **purine biosynthesis is a key fitness 
 determinant for E. faecium survival in human blood**.
 
+Scientific evidence for above could be found in 
+- [[Literature-Support]]
+
+
 ---
 
 ## Output Files
@@ -181,8 +185,10 @@ determinant for E. faecium survival in human blood**.
 ---
 
 ## Extra Analysis Steps
-→ [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
-→ [[Tn-seq-Essentiality-Analysis]]
-→ [[GO‐KEGG‐Enrichment (Extra Analysis)]]
+
+- [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
+- [[Tn-seq-Essentiality-Analysis]]
+- [[RNA-seq-Tn-seq-Overlap]]
+
 ## References
 Zhang et al. (2017) BMC Genomics 18:893
