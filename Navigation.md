@@ -17,10 +17,10 @@ from assembly and RNA-seq processing to functional and essentiality analyses.
 ## Advanced Analysis
 
 - [[Functional-Annotation]]
-- [[GO-KEGG-Enrichment]]
+- [[GO‐KEGG‐Enrichment (Extra Analysis)]]
 - [[Tn-seq-Essentiality-Analysis]]
 - [[RNA-seq-Tn-seq-Overlap]]
 
-## Project Overview
+## Project Plan
 
-- [[Genomic-Analysis-of-Enterococcus-faecium-E745]]
+- [[Project PLan]]
