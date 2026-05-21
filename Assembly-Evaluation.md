@@ -41,3 +41,8 @@ with Aus0004 serves as reference-based evaluation.
 - N90 of 202 kb means 90% of genome covered by just 3 contigs — 
   excellent continuity
 - No warnings produced by QUAST — clean assembly
+
+---
+
+## Next Step
+→ [[Genome Annotation]]with HTSeq v2.1.2 using Prokka GFF annotation
