@@ -48,9 +48,9 @@ drug targets.
 | Step | Tool | Status |
 |---|---|---|
 | [[Functional-Annotation]] | eggNOG-mapper v2.1.13 | ✅ Complete |
-| [[Tn-seq-Essentiality-Analysis]] | BWA + R scripts | ⏳ Upcoming |
-| [[GO‐KEGG‐Enrichment (Extra Analysis)]] | clusterProfiler | ✅ Complete  |
-| [[RNA-seq-Tn-seq-Overlap]] | R | ⏳ Upcoming |
+| [[Tn-seq-Essentiality-Analysis]] | BWA + R scripts | ✅ Complete |
+| [[GO‐KEGG‐Enrichment (Extra Analysis)]] | clusterProfiler | ✅ Complete |
+| [[RNA-seq-Tn-seq-Overlap]] | R | ✅ Complete |
 
 ---
 
@@ -102,7 +102,6 @@ drug targets.
 - Sugar/lipid metabolism downregulated in serum
 - Full details: [[Differential-Expression]]
 
-
 ### GO/KEGG Enrichment Analysis
 
 Functional enrichment analysis provides system-level interpretation of the RNA-seq results.
@@ -129,6 +128,21 @@ These results indicate a clear physiological shift:
 
 Full details: [[GO‐KEGG‐Enrichment (Extra Analysis)]]
 
+### Tn-seq Essentiality Analysis
+- 9 samples aligned (BHI, Serum, HSerum — 3 replicates each)
+- 100% mapping rate across all samples
+- 1,050 informative genes identified
+- **118 genes conditionally essential in serum**
+- Key essential genes: purH, purR_1, rpoN1, ftsW_1, vanX, carB/A
+- Full details: [[Tn-seq-Essentiality-Analysis]]
+
+### RNA-seq + Tn-seq Overlap
+- **51 genes both upregulated AND conditionally essential in serum**
+- purH confirmed as both upregulated (log2FC +8.31) and essential
+- guaB, carB, carA also in overlap — purine/pyrimidine biosynthesis
+- Strong drug target candidates identified
+- Full details: [[RNA-seq-Tn-seq-Overlap]]
+
 ---
 
 ## Integrated Interpretation
@@ -137,20 +151,33 @@ The combined analyses reveal a consistent adaptation strategy:
 
 | Response | Evidence | Biological Meaning |
 |---|---|---|
-| Increased purine biosynthesis | DESeq2 + GO/KEGG | Serum is purine-limited |
+| Increased purine biosynthesis | DESeq2 + GO/KEGG + Tn-seq | Serum is purine-limited |
 | Increased transport systems | KEGG enrichment | Nutrient scavenging |
 | Increased metabolic adaptation | KEGG pathways | Environmental flexibility |
 | Decreased translation | GO + KEGG | Reduced growth rate |
 | Decreased lipid synthesis | KEGG | Reduced cell division |
+| purH essential in serum | RNA-seq + Tn-seq overlap | Strong drug target candidate |
 
 ---
 
 ## Hypothesis Assessment
-✅ **Supported** — The entire de novo purine biosynthesis operon (purC–purN) 
-is the most strongly upregulated gene cluster in serum (270–670 fold increase), 
-confirming that purine acquisition is a key fitness determinant for 
-E. faecium in human blood. Iron acquisition genes (yfiY, sbnD_2) are also 
-upregulated, further supporting the hypothesis.
+✅ **Fully Supported** — The entire de novo purine biosynthesis operon 
+(purC–purN) is massively upregulated in serum (270–670 fold, RNA-seq) 
+AND conditionally essential (Tn-seq). purH is confirmed by both methods 
+as the strongest drug target candidate. Iron acquisition genes (yfiY, 
+sbnD_2) are also upregulated, further supporting the hypothesis.
+
+---
+
+## Potential Drug Targets
+
+| Gene | Product | RNA-seq | Tn-seq | Priority |
+|---|---|---|---|---|
+| purH | Bifunctional purine biosynthesis protein | ↑ +8.31 | Essential | ⭐⭐⭐ |
+| guaB | IMP dehydrogenase | ↑ +6.0 | Essential | ⭐⭐⭐ |
+| carB | Carbamoyl-phosphate synthase large chain | ↑ +2.1 | Essential | ⭐⭐ |
+| rpoN1 | RNA polymerase sigma-54 factor | ↑ +2.8 | Essential | ⭐⭐ |
+| vanX | D-alanyl-D-alanine dipeptidase | ↑ +1.2 | Essential | ⭐⭐ |
 
 ---
 
