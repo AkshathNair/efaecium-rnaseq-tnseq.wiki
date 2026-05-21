@@ -21,14 +21,11 @@ from assembly and RNA-seq processing to functional and essentiality analyses.
 - [[Tn-seq-Essentiality-Analysis]]
 - [[RNA-seq-Tn-seq-Overlap]]
 
-## Scientific Evidence
-
-- [[Literature-Support]]
-
 ## Project Plan
 
 - [[Project PLan]]
 
-## Questions and Answers for Grades 4 and 5
+## Course Assessment
 - [[Grade-4-Questions]]
 - [[Grade-5-Questions]]
+- [[Literature-Support]]
