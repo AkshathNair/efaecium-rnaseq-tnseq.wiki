@@ -59,4 +59,4 @@ AMR databases. Genus and species were specified to guide annotation.
 ---
 
 ## Next Step
-→ [[Synteny-Comparison]] with HTSeq v2.1.2 using Prokka GFF annotation
+→ [[Synteny-Comparison]] with MUMmer v4.0.1 using Enterococcus faecium Aus0004 (GenBank: CP003351) as refrence genome.
