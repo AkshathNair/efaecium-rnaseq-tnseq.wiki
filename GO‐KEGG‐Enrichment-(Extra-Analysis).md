@@ -191,6 +191,7 @@ This represents a well-characterized bacterial stress-response strategy under nu
 ---
 
 ## Extra Analysis Steps
+
 - [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
 - [[Tn-seq-Essentiality-Analysis]]
 - [[RNA-seq-Tn-seq-Overlap]]
