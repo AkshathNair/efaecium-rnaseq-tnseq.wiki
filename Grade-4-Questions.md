@@ -1,4 +1,4 @@
-# Grade 4 — Questions and Answers
+# Grade 4 - Questions and Answers
 
 **Course:** Genome Analysis, Uppsala University 2026  
 **Student:** Akshath Nair  
