@@ -94,11 +94,8 @@ All analyses are performed on the **UPPMAX HPC cluster**.
 
 ## Navigation
 
-- Project Plan  
-- Data Description  
-- Pipeline Details  
-- Results and Interpretation  
-- Advanced Analyses  
+*Results and procedures can be navigated using:  [[Navigation]]*
+ 
 
 ---
 
@@ -111,4 +108,4 @@ All analyses are performed on the **UPPMAX HPC cluster**.
 ---
 
 *Author: Akshath Nair*  
-*Status: In Progress*
+*Status: Completed* 
