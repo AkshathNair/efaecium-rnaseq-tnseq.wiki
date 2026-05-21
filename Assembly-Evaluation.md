@@ -45,4 +45,4 @@ with Aus0004 serves as reference-based evaluation.
 ---
 
 ## Next Step
-→ [[Genome Annotation]] with HTSeq v2.1.2 using Prokka GFF annotation
+→ [[Genome Annotation]] with Prokka v1.14.5 using Flye assembly FASTA file
