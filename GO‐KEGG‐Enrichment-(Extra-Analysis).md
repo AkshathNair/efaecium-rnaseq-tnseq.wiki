@@ -157,6 +157,9 @@ These changes reflect a transition to a low-growth physiological state.
 | Decreased fatty acid synthesis | ko00061 | Reduced cell division |
 | Decreased biosynthesis | GO:0009059 | Energy conservation |
 
+Scientific evidence for above could be found in 
+- [[Literature-Support]]
+
 ### Final Conclusion
 
 In serum, *E. faecium* exhibits a shift from growth to survival.
