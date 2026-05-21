@@ -81,6 +81,9 @@ The 51 overlap genes represent the **core serum survival gene set**
 of E. faecium E745 — genes that the bacterium actively upregulates 
 AND cannot survive without in human serum.
 
+Scientific evidence for above could be found in 
+- [[Literature-Support]]
+
 ### Key Pathways Represented
 1. **Purine biosynthesis** — upregulated and essential (purH, guaB, carB/A)
 2. **Nutrient transport** — import of vitamins, amino acids, sugars
