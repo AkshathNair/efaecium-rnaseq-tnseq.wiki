@@ -1,4 +1,4 @@
-# Grade 5 — Questions and Answers
+# Grade 5 - Questions and Answers
 
 **Course:** Genome Analysis, Uppsala University 2026  
 **Student:** Akshath Nair  
