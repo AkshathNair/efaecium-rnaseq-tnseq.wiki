@@ -148,6 +148,9 @@ critical in serum.
 operon) is conditionally essential in serum, suggesting VRE 
 resistance machinery contributes to serum fitness.
 
+Scientific evidence for above could be found in 
+- [[Literature-Support]]
+
 ---
 
 ## Output Files
