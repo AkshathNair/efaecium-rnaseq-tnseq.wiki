@@ -55,3 +55,8 @@ AMR databases. Genus and species were specified to guide annotation.
 - Efaecium_E745.faa — protein sequences (needed for eggNOG-mapper)
 - Efaecium_E745.gbk — GenBank format
 - Efaecium_E745.ffn — nucleotide sequences of genes
+
+---
+
+## Next Step
+→ [[Synteny-Comparison]] with HTSeq v2.1.2 using Prokka GFF annotation
