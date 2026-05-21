@@ -52,4 +52,4 @@ MultiQC will be run to aggregate all reports into one summary.
 ---
 
 ## Next Step
-→ [[RNA-seq-Alignment]] with HTSeq v2.1.2 using Prokka GFF annotation
+→ [[RNA-seq-Alignment]] with BWA v0.7.19 (bwa mem algorithm) SAMtools v1.22 (for sorting and indexing).
