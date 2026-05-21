@@ -42,3 +42,7 @@ continuity typical of PacBio long-read assemblies. The two largest contigs
 (~1.41 Mb and ~1.36 Mb) likely represent the main chromosome, while smaller 
 contigs likely represent plasmids. Mean coverage of 140x provides high 
 confidence in assembly accuracy.
+
+---
+## Next Step
+→ [[Assembly Evaluation]] with QUAST v5.3.0 using Flye assembly FASTA file
