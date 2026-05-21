@@ -32,25 +32,25 @@ drug targets.
 
 ## Analysis Steps — Mandatory
 
-| Step | Tool | Status |
-|---|---|---|
-| [[Genome Assembly]] | Flye v2.9.6 | ✅ Complete |
-| [[Assembly Evaluation]] | QUAST v5.3.0 | ✅ Complete |
-| [[Genome Annotation]] | Prokka v1.14.5 | ✅ Complete |
-| [[Synteny-Comparison]] | MUMmer v4.0.1 | ✅ Complete |
-| [[RNA-seq-Quality-Control]] | FastQC v0.12.1 | ✅ Complete |
-| [[RNA-seq-Alignment]] | BWA v0.7.19 | ✅ Complete |
-| [[Read-Counting]] | HTSeq v2.1.2 | ✅ Complete |
-| [[Differential-Expression]] | DESeq2 | ✅ Complete |
+| Step | Tool | Status | Date of completion
+|---|---|---|---|
+| [[Genome Assembly]] | Flye v2.9.6 | ✅ Complete | 2026-04-16 |
+| [[Assembly Evaluation]] | QUAST v5.3.0 | ✅ Complete | 2026-04-18 |
+| [[Genome Annotation]] | Prokka v1.14.5 | ✅ Complete | 2026-04-18 |
+| [[Synteny-Comparison]] | MUMmer v4.0.1 | ✅ Complete | 2026-04-28 |
+| [[RNA-seq-Quality-Control]] | FastQC v0.12.1 | ✅ Complete | 2026-05-10 |
+| [[RNA-seq-Alignment]] | BWA v0.7.19 | ✅ Complete | 2026-05-11 |
+| [[Read-Counting]] | HTSeq v2.1.2 | ✅ Complete | 2026-05-11 |
+| [[Differential-Expression]] | DESeq2 | ✅ Complete | 2026-05-18 |
 
 ## Extra Analyses — For Grade 5
 
-| Step | Tool | Status |
-|---|---|---|
-| [[Functional-Annotation]] | eggNOG-mapper v2.1.13 | ✅ Complete |
-| [[Tn-seq-Essentiality-Analysis]] | BWA + R scripts | ✅ Complete |
-| [[GO‐KEGG‐Enrichment (Extra Analysis)]] | clusterProfiler | ✅ Complete |
-| [[RNA-seq-Tn-seq-Overlap]] | R | ✅ Complete |
+| Step | Tool | Status | Date of completion
+|---|---|---|---|
+| [[Functional-Annotation]] | eggNOG-mapper v2.1.13 | ✅ Complete | 2026-04-28 |
+| [[Tn-seq-Essentiality-Analysis]] | BWA + R scripts | ✅ Complete | 2026-05-18 |
+| [[GO‐KEGG‐Enrichment (Extra Analysis)]] | clusterProfiler | ✅ Complete | 2026-05-18 |
+| [[RNA-seq-Tn-seq-Overlap]] | R | ✅ Complete | 2026-05-20 |
 
 ---
 
