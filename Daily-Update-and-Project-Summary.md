@@ -187,9 +187,10 @@ sbnD_2) are also upregulated, further supporting the hypothesis.
 ---
 
 ## References
-Zhang et al. (2017) BMC Genomics 18:893
-Samant et al. (2008) PLoS Pathogens 4(2):e37
-Skaar EP (2010) PLoS Pathogens 6(8):e1000949
-Cui et al. (2021) European Journal of Medicinal Chemistry 224:113720
-Sheldon & Heinrichs (2015) FEMS Microbiology Reviews 39(4):592-630
-Cain et al. (2020) Nature Reviews Genetics 21(9):526-540
+
+Zhang et al. (2017) BMC Genomics 18:893         
+Samant et al. (2008) PLoS Pathogens 4(2):e37             
+Skaar EP (2010) PLoS Pathogens 6(8):e1000949                   
+Cui et al. (2021) European Journal of Medicinal Chemistry 224:113720               
+Sheldon & Heinrichs (2015) FEMS Microbiology Reviews 39(4):592-630                   
+Cain et al. (2020) Nature Reviews Genetics 21(9):526-540                 
