@@ -50,7 +50,7 @@ HTML reports available in results/qc/fastqc_raw/ and results/qc/fastqc_trimmed/
 
 **OR**
 
-- [MultiQC Summary Report (Open in Browser)](https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/results/qc/multiqc_report.html)
+- [MultiQC Summary Report (Open in Browser)](https://raw.githubusercontent.com/AkshathNair/efaecium-rnaseq-tnseq/refs/heads/main/results/qc/multiqc_report.html)
 
 ---
 
