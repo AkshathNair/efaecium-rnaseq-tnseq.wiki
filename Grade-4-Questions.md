@@ -326,7 +326,7 @@ Yes, normalization is essential. Raw read counts are affected by:
 - Library composition differences
 
 DESeq2 automatically performs normalization using the **median of ratios 
-method** — it calculates size factors for each sample based on the geometric 
+method** - it calculates size factors for each sample based on the geometric 
 mean of all genes, then divides each count by its sample's size factor. This 
 accounts for sequencing depth differences. DESeq2 does NOT normalize for gene 
 length because for differential expression testing between samples, gene length 
@@ -334,16 +334,16 @@ cancels out.
 
 ### 27. What would you do to increase the statistical power of your expression analysis?
 
-- **Increase biological replicates** — we have 3 per condition; 4–5 would 
+- **Increase biological replicates** - we have 3 per condition; 4–5 would 
   increase power significantly
-- **Increase sequencing depth** — more reads improves detection of lowly 
+- **Increase sequencing depth** - more reads improves detection of lowly 
   expressed genes
-- **Reduce technical variation** — consistent library preparation protocols
-- **Pre-filter low-count genes** — we filtered genes with <10 total counts 
+- **Reduce technical variation** - consistent library preparation protocols
+- **Pre-filter low-count genes** - we filtered genes with <10 total counts 
   to reduce noise (DESeq2 does this automatically)
-- **Use paired experimental design** — if samples have pairing structure, 
+- **Use paired experimental design** - if samples have pairing structure, 
   include in DESeq2 design formula
-- **Independent filtering** — DESeq2 automatically removes very low count 
+- **Independent filtering** - DESeq2 automatically removes very low count 
   genes from multiple testing, improving power for remaining genes
 
 ---
