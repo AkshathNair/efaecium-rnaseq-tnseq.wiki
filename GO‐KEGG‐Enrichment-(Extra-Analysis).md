@@ -201,6 +201,17 @@ This represents a well-characterized bacterial stress-response strategy under nu
 
 ---
 
+---
+
+## Also go through 
+
+- [[Grade-4-Questions]]
+- [[Grade-5-Questions]]
+- [[Literature-Support]]
+- [[Discussion]]
+
+---
+
 ## References
 
 Zhang et al. (2017) BMC Genomics 18:893  
