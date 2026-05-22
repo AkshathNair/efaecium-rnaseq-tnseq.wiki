@@ -47,7 +47,11 @@ reads to document quality improvement.
 ## Results
 FastQC reports generated for all 12 raw files and 12 trimmed files.
 HTML reports available in results/qc/fastqc_raw/ and results/qc/fastqc_trimmed/
-MultiQC will be run to aggregate all reports into one summary.
+
+**OR**
+
+MultiQC Summary Report
+
 
 ---
 
