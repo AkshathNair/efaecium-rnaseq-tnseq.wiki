@@ -60,28 +60,33 @@ drug targets.
 - Total length: 3,142,598 bp (~3.1 Mb) — matches expected E. faecium size
 - 11 contigs, N50 = 1,362,975 bp, mean coverage 140x
 - GC content: 37.82% — confirms correct organism
+- Full details: [[Genome Assembly]] and [[Assembly Evaluation]]
 
 ### Genome Annotation
 - 3,034 CDS predicted
 - purR duplicated — supports purine biosynthesis hypothesis
 - Multiple IS transposases — typical hospital-adapted VRE
 - AMR genes detected — consistent with VRE phenotype
+- Full details: [[Genome Annotation]]
 
 ### Functional Annotation (eggNOG-mapper)
 - 2,914 proteins processed
 - 993 proteins with GO terms
 - 1,633 proteins with KEGG pathways
+- Full details: [[Functional-Annotation]]
 
 ### Synteny vs Aus0004
 - Large collinear regions confirm assembly correctness
 - Genomic inversions detected — expected between clinical strains
 - Strain-specific regions identified
+- Full details: [[Synteny-Comparison]]
 
 ### RNA-seq Quality Control
 - All 24 samples (12 raw + 12 trimmed) passed quality thresholds
 - Mean Phred scores consistently >30 across all samples
 - GC content 40–45%, consistent with E. faecium
 - Trimming successfully removed adapter contamination
+- Full details: [[RNA-seq-Quality-Control]]
 
 ### RNA-seq Alignment
 - All 6 samples achieved >98% mapping rate
