@@ -253,6 +253,100 @@ If this were a real research project, the logical next steps would be:
 
 ---
 
+## Limitations
+
+While this project successfully reproduces key findings from Zhang et al. (2017) and provides biologically consistent results, several limitations should be considered when interpreting the data.
+
+### 1. Tn-seq Coverage
+
+The Tn-seq dataset used in this analysis had relatively low sequencing depth (~100–165k reads per sample), resulting in limited genome coverage (~25–35% of genes with insertions).
+
+- This is below the typical requirement (>50–70%) for robust essentiality analysis  
+- Some genes may appear essential simply due to lack of insertions rather than true biological necessity  
+- As a result, the number of identified essential genes is likely an underestimate  
+
+---
+
+### 2. Simplified Essentiality Definition
+
+Essential genes were defined as those with zero insertions across all replicates.
+
+- This is a strict but simplistic criterion  
+- It does not account for:
+  - gene length bias  
+  - insertion site bias  
+  - local sequencing depth variation  
+
+More advanced tools (e.g., TRANSIT, ESSENTIALS) use statistical models to correct for these factors.
+
+---
+
+### 3. RNA-seq Comparison Design
+
+The analysis compares BHI vs active serum conditions, whereas the course manual specifies heat-inactivated serum (HSerum).
+
+- RNA-seq data for HSerum was not available in the provided dataset  
+- This may introduce differences compared to the original experimental design  
+- The biological interpretation remains valid but should be confirmed with the course instructor  
+
+---
+
+### 4. Annotation Limitations
+
+Functional annotation relies on eggNOG-mapper predictions.
+
+- Not all genes are annotated (partial coverage)  
+- Some annotations may be incorrect or too general  
+- KEGG pathway assignments are inferred and may not reflect exact biological pathways in *E. faecium*  
+
+---
+
+### 5. KEGG and GO Enrichment Bias
+
+Enrichment analysis depends on the quality and completeness of annotations.
+
+- Missing annotations reduce statistical power  
+- Broad GO terms may dominate results  
+- Some pathways may appear enriched due to annotation bias rather than true biological significance  
+
+---
+
+### 6. Lack of Experimental Validation
+
+All findings in this project are computational.
+
+- No gene knockouts or functional assays were performed  
+- Essentiality and differential expression are inferred from sequencing data  
+- Experimental validation (e.g., gene deletion or in vivo models) would be required to confirm results  
+
+---
+
+### 7. Data Subsampling
+
+The datasets provided for this course appear to be subsampled versions of the original study.
+
+- Reduced read depth affects sensitivity  
+- Some weak signals may be missed  
+- Quantitative differences compared to Zhang et al. (2017) are expected  
+
+---
+
+### 8. Interpretation Assumptions
+
+Biological interpretations (e.g., drug target potential, virulence roles) are based on:
+
+- observed expression changes  
+- essentiality patterns  
+- literature comparisons  
+
+These interpretations are plausible but remain hypothetical without experimental validation.
+
+---
+
+## Summary
+
+Despite these limitations, the analysis consistently identifies purine biosynthesis, nutrient acquisition, and growth suppression as key components of *E. faecium* adaptation to serum conditions. The convergence of RNA-seq, enrichment, and Tn-seq results strengthens confidence in the overall biological conclusions.
+
 ## References
 
 Zhang et al. (2017) BMC Genomics 18:893  
