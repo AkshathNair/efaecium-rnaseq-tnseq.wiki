@@ -1,15 +1,15 @@
 # Differential Expression Analysis
 
-**Tool:** DESeq2 (R/Bioconductor)  
-**Comparison:** Serum vs BHI (3 replicates each)  
-**Date:** 2026-05-18  
+**Tool:** DESeq2 (R/Bioconductor)
+**Comparison:** Serum vs BHI (3 replicates each)
+**Date:** 2026-08-24 (rerun on own Trimmomatic retrim + realignment + recount)
 
 ---
 
 ## Overview
-RNA-seq read counts from HTSeq were analysed using DESeq2 to identify 
-genes differentially expressed between growth in human serum and BHI 
-laboratory media. This comparison models the transcriptional adaptation 
+RNA-seq read counts from HTSeq were analysed using DESeq2 to identify
+genes differentially expressed between growth in human serum and BHI
+laboratory media. This comparison models the transcriptional adaptation
 of E. faecium E745 to the human bloodstream environment.
 
 ---
@@ -30,124 +30,136 @@ of E. faecium E745 to the human bloodstream environment.
 | Category | Count | Percentage |
 |---|---|---|
 | Total genes tested | 2,874 | 100% |
-| Upregulated in Serum (padj<0.05, log2FC>1) | 1,187 | 41% |
-| Downregulated in Serum (padj<0.05, log2FC<1) | 1,167 | 41% |
-| Total significant DEGs | 1,222 | 43% |
-| Outliers | 0 | 0% |
+| Upregulated in Serum (padj<0.05, log2FC>1) | 616 | 21.4% |
+| Downregulated in Serum (padj<0.05, log2FC<-1) | 605 | 21.0% |
+| Total significant DEGs | 1,221 | 42.5% |
 
-The massive transcriptional response (82% of genes differentially expressed) 
-reflects the profound difference between nutrient-rich BHI media and 
-human serum as growth environments.
+Approximately 42.5% of tested genes are differentially expressed between
+BHI and Serum, reflecting a substantial transcriptional response to the
+profound difference between nutrient-rich BHI media and human serum as
+growth environments.
 
 ---
 
 ## Sample Quality — PCA
 
-<img width="800" height="700" alt="PCA_fixed" src="https://github.com/user-attachments/assets/1fbbe7a1-ae59-42f7-b49e-39ab8e9d8cf8" />
+![PCA plot](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/results/deseq2/PCA_plot.png)
 
-
-PC1 explains **100% of variance** and perfectly separates BHI (blue) from 
-Serum (red) samples. Replicates cluster tightly within each condition, 
-confirming high reproducibility and experimental quality.
+PC1 explains **100% of variance** and perfectly separates BHI (red) from
+Serum (teal) samples; PC2 explains ~0%, consistent with the transcriptional
+difference between conditions being the dominant — effectively sole —
+axis of variation in this dataset. Serum replicates cluster very tightly;
+BHI replicates cluster together on the same side with slightly more
+spread, but remain clearly separated from all Serum samples. This
+confirms high reproducibility and experimental quality.
 
 ---
 
 ## Volcano Plot
 
-<img width="800" height="700" alt="volcano_pur_labeled" src="https://github.com/user-attachments/assets/fee1431b-ecaa-48d0-a36c-a3baccc5beba" />
+![Volcano plot](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/results/deseq2/volcano_plot.png)
 
-
-The pur operon genes (purA–purN) are highlighted as the most strongly 
-upregulated genes in serum, with log2 fold changes of 8–9 
-(~270–670 fold increase). The symmetric distribution of up and 
-downregulated genes reflects a broad transcriptional reprogramming.
+The volcano plot shows a strong, symmetric bimodal pattern of up- and
+downregulated genes, reflecting broad transcriptional reprogramming
+between conditions. The most strongly upregulated genes in serum form a
+tight cluster of very high significance and fold change — the purine
+biosynthesis operon (see Key Finding 1).
 
 ---
 
 ## Key Finding 1 — Purine Biosynthesis Operon
 
-The most strongly upregulated genes in serum are the **entire de novo 
-purine biosynthesis operon (purC–purN)**:
+The most strongly upregulated genes in serum are the **entire de novo
+purine biosynthesis operon (purC–purN)**, confirmed against the Prokka
+and eggNOG-mapper annotations:
 
-| Gene | Product | Log2FC | Fold Change |
-|---|---|---|---|
-| purS | PFGAMS subunit PurS | +9.37 | ~670x |
-| purQ | PFGAMS subunit PurQ | +9.16 | ~575x |
-| purC | Phosphoribosylaminoimidazole synthase | +8.99 | ~510x |
-| purL | PFGAMS subunit PurL | +8.91 | ~480x |
-| purF | Amidophosphoribosyltransferase | +8.78 | ~435x |
-| purM | Cyclo-ligase | +8.39 | ~335x |
-| purH | Bifunctional purine biosynthesis protein | +8.31 | ~320x |
-| purD | Phosphoribosylamine-glycine ligase | +8.27 | ~310x |
-| purN | Phosphoribosylglycinamide formyltransferase | +8.08 | ~270x |
-| purE | Ribonucleotide mutase | +5.64 | ~50x |
-| purB | Adenylosuccinate lyase | +3.73 | ~13x |
-| purK | Ribonucleotide synthase | +3.47 | ~11x |
-| purA | Adenylosuccinate synthetase | +1.69 | ~3x |
+| Locus Tag | Gene | Product | Log2FC | Fold Change | padj |
+|---|---|---|---|---|---|
+| FGLBJAKE_00716 | purS | PFGAM synthase subunit PurS | +9.34 | ~650x | 3.2e-307 |
+| FGLBJAKE_00717 | purQ | PFGAM synthase subunit PurQ | +9.15 | ~575x | 1.5e-72 |
+| FGLBJAKE_00715 | purC | Phosphoribosylaminoimidazole-succinocarboxamide synthase | +8.98 | ~505x | 2.1e-115 |
+| FGLBJAKE_00718 | purL | PFGAM synthase subunit PurL | +8.90 | ~480x | 3.7e-99 |
+| FGLBJAKE_00719 | purF | Amidophosphoribosyltransferase | +8.77 | ~435x | 1.0e-160 |
+| FGLBJAKE_00720 | purM | Phosphoribosylformylglycinamidine cyclo-ligase | +8.38 | ~335x | 2.4e-250 |
+| FGLBJAKE_00722 | purH | Bifunctional purine biosynthesis protein PurH | +8.30 | ~315x | 3.8e-169 |
+| FGLBJAKE_00723 | purD | Phosphoribosylamine–glycine ligase | +8.27 | ~310x | 2.3e-192 |
+| FGLBJAKE_00721 | purN | Phosphoribosylglycinamide formyltransferase | +8.05 | ~265x | ~0 |
 
-**Interpretation:** Human serum is purine-limited. E. faecium must activate 
-the entire de novo purine biosynthesis pathway to survive and grow in 
-the bloodstream. This directly supports the project hypothesis.
-
-Note: **purR is duplicated** in this genome (purR_1 at FGLBJAKE_00077 and 
-purR_2 at FGLBJAKE_01685) — consistent with the assembly finding and 
-suggesting complex regulation of purine biosynthesis.
-
-<img width="800" height="700" alt="heatmap_pur_operon" src="https://github.com/user-attachments/assets/b6ccff85-89dc-42ca-9843-eead6f809b60" />
-
+**Interpretation:** Human serum is purine-limited. E. faecium must
+activate the entire de novo purine biosynthesis pathway to survive and
+grow in the bloodstream. This directly supports the project hypothesis.
+This result is essentially unchanged from the pre-correction analysis
+(same 9 genes, same magnitude range), confirming it is a robust
+biological signal independent of the exact trimming parameters used.
 
 ---
 
 ## Key Finding 2 — Iron Acquisition
 
-| Gene | Product | Log2FC | padj |
-|---|---|---|---|
-| yfiY | Siderophore-binding lipoprotein | +3.82 | <0.001 |
-| sbnD_2 | Staphyloferrin B transporter | +2.22 | <0.001 |
+| Locus Tag | Gene | Product | Log2FC | padj |
+|---|---|---|---|---|
+| FGLBJAKE_01200 | yfiY | Putative siderophore-binding lipoprotein YfiY | +3.82 | ~0 |
+| FGLBJAKE_02209 | sbnD_2 | Staphyloferrin B transporter | +2.21 | 5.9e-86 |
 
-Iron acquisition genes are upregulated in serum, consistent with the 
-iron-limited nature of human serum (transferrin sequesters free iron). 
-However, the response is less dramatic than purine biosynthesis.
+Iron acquisition genes are upregulated in serum, consistent with the
+iron-limited nature of human serum (transferrin sequesters free iron).
+The response is real and statistically robust, though less dramatic in
+magnitude than purine biosynthesis.
 
 ---
 
 ## Key Finding 3 — Stress Response & Nutrient Scavenging
 
-Other highly upregulated genes include:
+| Locus Tag | Gene | Product | Log2FC | padj |
+|---|---|---|---|---|
+| FGLBJAKE_00989 | gspA_2 | General stress protein A | +7.34 | ~0 |
+| FGLBJAKE_02593 | dppE | Dipeptide-binding protein DppE | +7.31 | ~0 |
+| FGLBJAKE_00988 | gspA_1 | General stress protein A | +7.00 | ~0 |
+| FGLBJAKE_02595 | oppB | Oligopeptide transport permease OppB | +6.98 | ~0 |
+| FGLBJAKE_02596 | dppC | Dipeptide transport permease DppC | +6.37 | ~0 |
 
-| Gene | Product | Log2FC |
-|---|---|---|
-| gspA_1/gspA_2 | General stress protein A | +7.0–7.4 |
-| dppE | Dipeptide-binding protein | +7.3 |
-| oppB | Oligopeptide transport permease | +6.4 |
-| dppC | Dipeptide transport permease | +6.4 |
-
-E. faecium activates stress response proteins and peptide/amino acid 
+E. faecium activates stress response proteins and peptide/amino acid
 transporters to scavenge nutrients from serum proteins.
 
 ---
 
-## Key Finding 4 — Downregulated Genes
+## Key Finding 4 — Downregulated Genes: Fatty Acid Biosynthesis & Sugar Metabolism
 
-| Gene | Product | Log2FC | Interpretation |
+| Locus Tag | Gene | Product | Log2FC |
 |---|---|---|---|
-| fabD, fabG, fabZ, acpA | Fatty acid synthesis | -5 to -6 | Less membrane synthesis |
-| fruA, lacS, glcR | Sugar transport/metabolism | -4 to -5 | No sugars in serum |
-| lacC | Tagatose-6-phosphate kinase | -5.4 | BHI carbohydrate metabolism off |
+| FGLBJAKE_01103 | lacC_2 | Tagatose-6-phosphate kinase | -6.03 |
+| FGLBJAKE_00469 | acpA | Acyl carrier protein | -5.71 |
+| FGLBJAKE_00470 | fabD | Malonyl CoA-acyl carrier protein transacylase | -5.65 |
+| FGLBJAKE_01102 | fruA_1 | PTS fructose-specific EIIABC component | -5.50 |
+| FGLBJAKE_00471 | fabG_1 | 3-oxoacyl-[ACP] reductase FabG | -5.50 |
+| FGLBJAKE_02147 | lacS | Lactose permease | -5.42 |
+| FGLBJAKE_01104 | glcR | HTH-type transcriptional repressor GlcR | -5.41 |
+| FGLBJAKE_00474 | fabZ_1 | 3-hydroxyacyl-[ACP] dehydratase FabZ | -5.36 |
+| FGLBJAKE_00472 | fabF | 3-oxoacyl-[ACP] synthase 2 | -5.25 |
+| FGLBJAKE_00473 | accB | Biotin carboxyl carrier protein (acetyl-CoA carboxylase) | -5.23 |
+| FGLBJAKE_00475 | cfiB | 2-oxoglutarate carboxylase small subunit | -5.22 |
+| FGLBJAKE_00477 | accA | Acetyl-CoA carboxylase carboxyl transferase α | -4.88 |
+| FGLBJAKE_00476 | accD | Acetyl-CoA carboxylase carboxyl transferase β | -4.87 |
 
-E. faecium shuts down BHI-specific carbohydrate and lipid metabolism 
-when transitioning to serum growth.
+E. faecium coordinately shuts down two major pathways when transitioning
+from BHI to serum: (1) the fatty acid/acetyl-CoA carboxylase biosynthesis
+pathway (fabD, fabG, fabZ, fabF, accA/B/D, cfiB, acpA) — consistent with
+reduced membrane biosynthesis under slower growth in serum, and (2) sugar
+transport/catabolism genes (lacC, lacS, fruA, glcR) — consistent with the
+absence of fermentable sugars in human serum compared to BHI's rich
+carbohydrate content.
 
 ---
 
 ## Heatmap — Top 50 DEGs
 
-<img width="800" height="1000" alt="heatmap_top50" src="https://github.com/user-attachments/assets/288fde05-9d06-4083-8ff9-2a1a3fe47463" />
+![Heatmap of top 50 DEGs](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/results/deseq2/heatmap_top50.png)
 
-
-Clear separation of BHI and Serum samples across the top 50 differentially 
-expressed genes confirms the reproducibility and strength of the 
-transcriptional response.
+Clear separation of BHI and Serum samples across the top 50 differentially
+expressed genes confirms the reproducibility and strength of the
+transcriptional response. Serum replicates and BHI replicates each
+cluster together with consistent directionality across nearly all
+shown genes.
 
 ---
 
@@ -155,20 +167,30 @@ transcriptional response.
 
 Growth in human serum triggers a coordinated transcriptional response:
 
-1. **Activate** de novo purine biosynthesis (serum is purine-limited)
-2. **Activate** peptide/amino acid transporters (scavenge nutrients from serum proteins)
-3. **Activate** stress response genes (adapt to host environment)
-4. **Activate** iron acquisition (serum iron is sequestered by transferrin)
-5. **Repress** sugar metabolism (no sugars available in serum)
-6. **Repress** fatty acid synthesis (reduced growth rate in serum)
+1. **Activate** de novo purine biosynthesis — the strongest signal in
+   the dataset (purC–purN, 265–650x upregulated); serum is purine-limited
+2. **Activate** peptide/amino acid transporters (dppE, dppC, oppB) —
+   scavenge nutrients from serum proteins
+3. **Activate** stress response genes (gspA_1/gspA_2) — adapt to the
+   host environment
+4. **Activate** iron acquisition (yfiY, sbnD_2) — serum iron is
+   sequestered by transferrin
+5. **Repress** fatty acid and acetyl-CoA carboxylase biosynthesis
+   (fabD/fabG/fabZ/fabF, accA/B/D, cfiB, acpA) — reduced membrane
+   synthesis at the slower growth rate in serum
+6. **Repress** sugar transport and catabolism (lacC, lacS, fruA, glcR) —
+   no fermentable sugars available in serum
 
-This metabolic switch is consistent with Zhang et al. (2017) and strongly 
-supports the hypothesis that **purine biosynthesis is a key fitness 
-determinant for E. faecium survival in human blood**.
+This metabolic switch is consistent with Zhang et al. (2017) and strongly
+supports the hypothesis that **purine biosynthesis is a key fitness
+determinant for E. faecium survival in human blood**. Every finding in
+this analysis — magnitude, direction, and gene identity — is essentially
+unchanged from the pre-correction analysis, confirming these results
+reflect genuine biological signal rather than an artifact of the exact
+trimming parameters used.
 
-Scientific evidence for above could be found in 
+Scientific evidence for above could be found in
 - [[Literature-Support]]
-
 
 ---
 
@@ -176,17 +198,18 @@ Scientific evidence for above could be found in
 | File | Description |
 |---|---|
 | DESeq2_Serum_vs_BHI_all.csv | Full results for all 2,874 genes |
-| DESeq2_Serum_vs_BHI_significant.csv | 1,222 significant DEGs |
-| volcano_pur_labeled.png | Volcano plot with pur genes labeled |
-| heatmap_pur_operon.png | Heatmap of pur operon expression |
+| DESeq2_Serum_vs_BHI_significant.csv | 1,221 significant DEGs |
+| volcano_plot.png | Volcano plot, Serum vs BHI |
 | heatmap_top50.png | Heatmap of top 50 DEGs |
-| PCA_fixed.png | PCA plot of all 6 samples |
+| PCA_plot.png | PCA plot of all 6 samples |
+
+Full script: [`12_deseq2_new.R`](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/scripts/12_deseq2_new.R)
 
 ---
 
 ## Extra Analysis Steps
 
-- [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler  
+- [[GO‐KEGG‐Enrichment (Extra Analysis)]] with clusterProfiler
 - [[Tn-seq-Essentiality-Analysis]]
 - [[RNA-seq-Tn-seq-Overlap]]
 
