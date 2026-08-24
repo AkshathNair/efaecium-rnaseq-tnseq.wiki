@@ -57,7 +57,7 @@ trimmomatic PE -threads 2 \
 | SLIDINGWINDOW | 4:15 | Trim once average quality in a 4-base window drops below 15 |
 | MINLEN | 36 | Discard reads shorter than 36 bp after trimming |
 
-Full script: [`trimmomatic.sh`](link-to-script-in-repo)
+Full script: [`trimmomatic.sh`](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/scripts/02_trim_rnaseq.sh)
 
 ## Command (FastQC)
 ```bash
