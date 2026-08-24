@@ -81,7 +81,7 @@ multiqc results/qc/fastqc_raw results/qc/fastqc_trimmed -o results/qc/multiqc_be
 FastQC reports generated for all 12 raw files and 12 trimmed (paired) files.
 Aggregated with MultiQC.
 
-- [MultiQC Summary Report (Open in Browser)](link-to-your-new-multiqc-report)
+- [MultiQC Summary Report (Open in Browser)](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/results/qc/multiqc_before_after_final/multiqc_report.html)
 
 ---
 ## Quality Assessment — FastQC and MultiQC Interpretation
