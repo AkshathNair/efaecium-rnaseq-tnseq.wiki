@@ -41,7 +41,7 @@ samtools index ${SAMPLE}.sorted.bam
 # QC
 samtools flagstat ${SAMPLE}.sorted.bam > flagstat_${SAMPLE}.txt
 ```
-Full script: [`10_align_rnaseq_new.sh`](link-to-script-in-repo)
+Full script: [`10_align_rnaseq_new.sh`](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/scripts/10_align_rnaseq_new.sh)
 
 ---
 ## Output Files
