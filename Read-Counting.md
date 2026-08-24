@@ -91,7 +91,7 @@ htseq-count \
     ${SAMPLE}.sorted.bam \
     Efaecium_E745_noFASTA.gff > ${SAMPLE}_counts.txt
 ```
-Full script: [`11_count_reads.sh`](link-to-script-in-repo)
+Full script: [`11_count_reads.sh`](https://github.com/AkshathNair/efaecium-rnaseq-tnseq/blob/main/scripts/11_count_reads.sh)
 
 ---
 ## Output Files
