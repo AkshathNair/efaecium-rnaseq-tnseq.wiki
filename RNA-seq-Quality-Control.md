@@ -1,25 +1,69 @@
 # RNA-seq Quality Control
 
 ## Tool
-FastQC v0.12.1
+FastQC v0.12.1, Trimmomatic v0.39 (Java-17), MultiQC v1.28
 
 ## Input
 - 6 raw paired-end RNA-seq samples (12 files total)
   - BHI condition: ERR1797972, ERR1797973, ERR1797974
   - Serum condition: ERR1797969, ERR1797970, ERR1797971
-- 6 trimmed paired-end RNA-seq samples (12 files total)
+- 6 trimmed paired-end RNA-seq samples (12 files total), trimmed as described below
 
 ## Why FastQC?
-FastQC provides a quick quality overview of raw sequencing data before 
-any analysis. It checks per-base quality scores, GC content, sequence 
-length distribution, adapter contamination and duplicate levels. Running 
-it both before and after trimming confirms that preprocessing improved 
+FastQC provides a quick quality overview of raw sequencing data before
+any analysis. It checks per-base quality scores, GC content, sequence
+length distribution, adapter contamination and duplicate levels. Running
+it both before and after trimming confirms that preprocessing improved
 the data quality.
 
-## Command
+## Trimming
+
+Reads were trimmed using **Trimmomatic v0.39** with the TruSeq3-PE adapter
+set, run as an SLURM batch job on UPPMAX Pelle (`uppmax2026-1-61`, 2 cores).
+
 ```bash
-fastqc *.fastq.gz --outdir results/qc/fastqc_raw --threads 2
-fastqc trim_paired_*.fastq.gz --outdir results/qc/fastqc_trimmed --threads 2
+#!/bin/bash -l
+#SBATCH -A uppmax2026-1-61
+#SBATCH -p pelle
+#SBATCH -c 2
+#SBATCH -t 38:00:00
+#SBATCH -J trimmomatic
+
+module load Trimmomatic/0.39-Java-17
+
+RAW_BHI=/proj/uppmax2026-1-61/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH/raw
+RAW_SERUM=/proj/uppmax2026-1-61/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum/raw
+OUTDIR=/home/akshath/efaecium_project/data/trimmed/rnaseq/trimmomatic
+ADAPTERS=/sw/arch/eb/software/Trimmomatic/0.39-Java-17/adapters/TruSeq3-PE.fa
+
+trimmomatic PE -threads 2 \
+    $RAW_BHI/ERR1797972_1.fastq.gz $RAW_BHI/ERR1797972_2.fastq.gz \
+    $OUTDIR/BHI/BHI_rep1_R1_paired.fastq.gz $OUTDIR/BHI/BHI_rep1_R1_unpaired.fastq.gz \
+    $OUTDIR/BHI/BHI_rep1_R2_paired.fastq.gz $OUTDIR/BHI/BHI_rep1_R2_unpaired.fastq.gz \
+    ILLUMINACLIP:$ADAPTERS:2:30:10 \
+    LEADING:3 TRAILING:3 \
+    SLIDINGWINDOW:4:15 \
+    MINLEN:36
+# ...repeated for all 3 BHI and 3 Serum replicates
+```
+
+**Parameters used:**
+
+| Parameter | Value | Purpose |
+|---|---|---|
+| ILLUMINACLIP | 2:30:10 | Remove TruSeq3-PE adapter sequences |
+| LEADING | 3 | Trim leading bases with quality < 3 |
+| TRAILING | 3 | Trim trailing bases with quality < 3 |
+| SLIDINGWINDOW | 4:15 | Trim once average quality in a 4-base window drops below 15 |
+| MINLEN | 36 | Discard reads shorter than 36 bp after trimming |
+
+Full script: [`trimmomatic.sh`](link-to-script-in-repo)
+
+## Command (FastQC)
+```bash
+fastqc *_1.fastq.gz *_2.fastq.gz --outdir results/qc/fastqc_raw --threads 2
+fastqc *_paired.fastq.gz --outdir results/qc/fastqc_trimmed --threads 2
+multiqc results/qc/fastqc_raw results/qc/fastqc_trimmed -o results/qc/multiqc_before_after_final
 ```
 
 ## Data Description
@@ -27,82 +71,102 @@ fastqc trim_paired_*.fastq.gz --outdir results/qc/fastqc_trimmed --threads 2
 |---|---|
 | Organism | Enterococcus faecium E745 |
 | Sequencing type | Paired-end Illumina |
-| Read length | 100 bp |
+| Read length | 100 bp (raw); ~99.2–99.8 bp average post-trimming |
 | Conditions | BHI rich media vs 50% human serum |
 | Replicates | 3 biological replicates per condition |
 | Total samples | 6 (12 FASTQ files) |
 
-## Trimming
-Reads were pre-trimmed by the course using Trimmomatic. 
-The trimmed paired reads (trim_paired_*) were used for all 
-downstream analyses. FastQC was run on both raw and trimmed 
-reads to document quality improvement.
-
-## What to look for in FastQC reports
-- Per-base quality scores above Q28
-- GC content ~50% (typical for E. faecium RNA-seq)
-- Adapter content near zero after trimming
-- >80% reads surviving trimming
-
 ## Results
-FastQC reports generated for all 12 raw files and 12 trimmed files.
-HTML reports available in results/qc/fastqc_raw/ and results/qc/fastqc_trimmed/
 
-**OR**
+FastQC reports generated for all 12 raw files and 12 trimmed (paired) files.
+Aggregated with MultiQC.
 
-- [MultiQC Summary Report (Open in Browser)](https://raw.githubusercontent.com/AkshathNair/efaecium-rnaseq-tnseq/refs/heads/main/results/qc/multiqc_report.html)
+- [MultiQC Summary Report (Open in Browser)](link-to-your-new-multiqc-report)
 
 ---
 ## Quality Assessment — FastQC and MultiQC Interpretation
 
 ### FastQC Interpretation (Raw Data)
 
-FastQC analysis of the raw RNA-seq reads showed overall high sequencing quality across all samples. Per-base sequence quality scores were consistently above Q30 for most positions, indicating low sequencing error rates. 
+FastQC analysis of the raw RNA-seq reads showed generally high per-base
+sequencing quality, but substantial adapter contamination. Illumina
+Universal Adapter content rose sharply across the read, peaking at
+**37–45%** of reads late in the read (position 90–100bp) across all six
+samples. Mean per-base quality was 35–36 (Phred), with a modest decline
+toward the read ends (Q~31–32 at position 100).
 
-The GC content distribution ranged between 40–45%, which is consistent with the expected genomic composition of *E. faecium*. Sequence length distribution was uniform at 100 bp, confirming consistent read generation across all samples.
+GC content ranged 40–45%, consistent with the expected genomic composition
+of *E. faecium*. Sequence length was uniform at 100 bp, as expected for
+untrimmed Illumina reads. Duplication levels were high (75–83%), typical
+for RNA-seq due to highly expressed transcripts rather than a technical
+artifact.
 
-Adapter content was detected in a subset of reads, as expected for raw Illumina data. Additionally, moderate levels of sequence duplication were observed. This is typical for RNA-seq experiments and reflects highly expressed transcripts rather than technical artifacts.
-
-Overall, the raw data quality was good, but trimming was required to remove adapter contamination and low-quality bases.
+Overall, raw data quality was acceptable at the base level, but the high
+adapter content clearly indicated that trimming was necessary before
+alignment.
 
 ---
 
 ### FastQC Interpretation (Trimmed Data)
 
-After trimming, FastQC reports showed clear improvement in data quality:
+After trimming, FastQC reports showed clear, quantifiable improvement:
 
-- Adapter content was reduced to near-zero levels across all samples
-- Per-base quality scores remained high (>Q30), with improved quality towards read ends
-- Sequence length distribution remained consistent, indicating minimal loss of data
-- GC content remained stable (~40–45%), confirming no bias introduced during trimming
+- **Adapter content dropped from 37–45% to ~1.5–3%** across all samples —
+  the clearest sign trimming worked as intended
+- **Per-base quality improved**, particularly at the read ends, where
+  mean quality rose from ~31–32 to ~34.1–34.2 (Phred) at position 100
+- **Read length** remained close to full-length (mean ~99.2–99.8 bp,
+  median still 100 bp), showing trimming removed adapter/low-quality
+  bases without aggressively shortening reads
+- **GC content** remained stable (~40–43%), confirming no compositional
+  bias was introduced by trimming
+- **Duplication levels** remained similarly high post-trimming (as
+  expected — this reflects biological transcript abundance, not a
+  trimming artifact)
 
-A small number of reads still contained residual adapter sequences, likely due to very short insert sizes or incomplete trimming at read boundaries. However, this level of contamination is minimal and does not significantly impact downstream analyses.
-
-Overall, trimming successfully improved data quality and produced high-quality reads suitable for alignment and differential expression analysis.
+One point worth flagging honestly: **read pair retention after trimming
+was ~51–58%** (e.g. sample ERR1797969: 25.9M raw read pairs → 13.2M
+surviving as properly paired). This is a substantial loss relative to
+the informal ">80% surviving" benchmark often cited for trimming, and
+likely reflects the extent of adapter read-through in this dataset
+combined with the SLIDINGWINDOW:4:15 quality cutoff. It does not affect
+the validity of the surviving paired reads used downstream, but is noted
+here as a limitation of the trimming step.
 
 ---
 
 ### MultiQC Interpretation (Aggregated Quality Assessment)
 
-MultiQC was used to aggregate all FastQC reports into a single comprehensive summary, enabling comparison across all samples and conditions.
+MultiQC aggregated all FastQC reports (raw and trimmed) into a single
+comparative summary across all six RNA-seq samples and both conditions.
 
-The MultiQC report confirmed consistent quality across all 6 RNA-seq samples:
+- Adapter contamination was consistently and substantially reduced after
+  trimming across all samples, with no outliers
+- Per-base quality was consistently higher post-trimming, especially at
+  read ends
+- No major systematic differences were observed between BHI and Serum
+  conditions in QC metrics, indicating uniform sequencing/trimming
+  behavior across conditions
+- GC content and duplication metrics were stable between raw and
+  trimmed data, as expected
+- Read pair retention (~51–58%) was consistent across all six samples,
+  suggesting the loss reflects a general property of this dataset/adapter
+  combination rather than a problem specific to one sample
 
-- Per-base quality scores remained high (>Q30) across all samples
-- No major differences were observed between BHI and Serum conditions, indicating uniform sequencing quality
-- GC content distributions were consistent across all samples (~40–45%)
-- Adapter contamination was effectively removed after trimming
-- High duplication levels were observed across samples, which is expected in RNA-seq due to highly expressed genes
-
-Importantly, no outlier samples were detected in any quality metric, indicating strong reproducibility across biological replicates.
+No outlier samples were detected in any QC metric, supporting good
+reproducibility across biological replicates.
 
 ---
 
 ### Overall Conclusion
 
-The combined FastQC and MultiQC analyses demonstrate that the RNA-seq dataset is of high quality and suitable for downstream analysis. Trimming effectively removed adapter contamination while preserving read quality and sequence integrity. The consistency across all samples ensures reliable differential expression analysis using DESeq2.
-
-Any minor residual adapter contamination or duplication observed is within expected limits for RNA-seq data and does not affect the validity of the results.
+Trimmomatic effectively removed adapter contamination (37–45% → ~2%) and
+improved per-base quality at read ends, while preserving read length and
+sequence composition. Read pair retention (~51–58%) was lower than an
+idealized >80% benchmark, which is noted as a limitation but does not
+undermine the quality of the reads retained for downstream analysis.
+The trimmed, paired reads were used for all subsequent alignment and
+differential expression steps.
 
 ---
 
